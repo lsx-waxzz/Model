@@ -1,0 +1,8 @@
+{
+  "seq_len": [96, 336],
+  "d_model": [64],
+  "learning_rate": [0.001],
+  "dropout": [0.1],
+  "weight_decay": [0.0001],
+  "phase_strength": [0.3]
+}
