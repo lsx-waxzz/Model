@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "${script_dir}/../../.."
+# Use the active environment (for example: conda activate base).
+# Set PYTHON explicitly only when another interpreter is intended.
+python_bin="${PYTHON:-python}"
+
+# Edit these defaults as in the other model scripts.
+# Each command below trains and tests one horizon through run.py.
+model_name=HilbertSVDDirectNoGate
+seq_len=36
+label_len=18
+d_model=64
+batch_size=32
+learning_rate=0.001
+train_epochs=50
+patience=10
+
+# ILI: forecast 24 steps.
+"${python_bin}" -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/illness/ \
+  --data_path national_illness.csv \
+  --model_id "ILI_${seq_len}_24" \
+  --model "$model_name" \
+  --data custom \
+  --features M \
+  --freq w \
+  --seq_len "$seq_len" \
+  --label_len "$label_len" \
+  --pred_len 24 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --d_model "$d_model" \
+  --dropout 0.1 \
+  --phase_energy 0.9 \
+  --phase_init_batch_size "$batch_size" \
+  --batch_size "$batch_size" \
+  --learning_rate "$learning_rate" \
+  --train_epochs "$train_epochs" \
+  --patience "$patience" \
+  --lradj cosine \
+  --weight_decay 0 \
+  --grad_clip 1 \
+  --random_seed 2021 \
+  --torch_threads 2 \
+  --num_workers 0 \
+  --checkpoints ./checkpoints/hilbert_svd_direct_no_gate/ \
+  --des direct_phase_no_horizon \
+  --use_gpu "${USE_GPU:-true}" \
+  --gpu "${GPU:-0}" \
+  --log_dir "${LOG_DIR:-./logs}" \
+  --itr 1 \
+  "$@"
+
+# ILI: forecast 36 steps.
+"${python_bin}" -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/illness/ \
+  --data_path national_illness.csv \
+  --model_id "ILI_${seq_len}_36" \
+  --model "$model_name" \
+  --data custom \
+  --features M \
+  --freq w \
+  --seq_len "$seq_len" \
+  --label_len "$label_len" \
+  --pred_len 36 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --d_model "$d_model" \
+  --dropout 0.1 \
+  --phase_energy 0.9 \
+  --phase_init_batch_size "$batch_size" \
+  --batch_size "$batch_size" \
+  --learning_rate "$learning_rate" \
+  --train_epochs "$train_epochs" \
+  --patience "$patience" \
+  --lradj cosine \
+  --weight_decay 0 \
+  --grad_clip 1 \
+  --random_seed 2021 \
+  --torch_threads 2 \
+  --num_workers 0 \
+  --checkpoints ./checkpoints/hilbert_svd_direct_no_gate/ \
+  --des direct_phase_no_horizon \
+  --use_gpu "${USE_GPU:-true}" \
+  --gpu "${GPU:-0}" \
+  --log_dir "${LOG_DIR:-./logs}" \
+  --itr 1 \
+  "$@"
+
+# ILI: forecast 48 steps.
+"${python_bin}" -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/illness/ \
+  --data_path national_illness.csv \
+  --model_id "ILI_${seq_len}_48" \
+  --model "$model_name" \
+  --data custom \
+  --features M \
+  --freq w \
+  --seq_len "$seq_len" \
+  --label_len "$label_len" \
+  --pred_len 48 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --d_model "$d_model" \
+  --dropout 0.1 \
+  --phase_energy 0.9 \
+  --phase_init_batch_size "$batch_size" \
+  --batch_size "$batch_size" \
+  --learning_rate "$learning_rate" \
+  --train_epochs "$train_epochs" \
+  --patience "$patience" \
+  --lradj cosine \
+  --weight_decay 0 \
+  --grad_clip 1 \
+  --random_seed 2021 \
+  --torch_threads 2 \
+  --num_workers 0 \
+  --checkpoints ./checkpoints/hilbert_svd_direct_no_gate/ \
+  --des direct_phase_no_horizon \
+  --use_gpu "${USE_GPU:-true}" \
+  --gpu "${GPU:-0}" \
+  --log_dir "${LOG_DIR:-./logs}" \
+  --itr 1 \
+  "$@"
+
+# ILI: forecast 60 steps.
+"${python_bin}" -u run.py \
+  --task_name long_term_forecast \
+  --is_training 1 \
+  --root_path ./dataset/illness/ \
+  --data_path national_illness.csv \
+  --model_id "ILI_${seq_len}_60" \
+  --model "$model_name" \
+  --data custom \
+  --features M \
+  --freq w \
+  --seq_len "$seq_len" \
+  --label_len "$label_len" \
+  --pred_len 60 \
+  --enc_in 7 \
+  --dec_in 7 \
+  --c_out 7 \
+  --d_model "$d_model" \
+  --dropout 0.1 \
+  --phase_energy 0.9 \
+  --phase_init_batch_size "$batch_size" \
+  --batch_size "$batch_size" \
+  --learning_rate "$learning_rate" \
+  --train_epochs "$train_epochs" \
+  --patience "$patience" \
+  --lradj cosine \
+  --weight_decay 0 \
+  --grad_clip 1 \
+  --random_seed 2021 \
+  --torch_threads 2 \
+  --num_workers 0 \
+  --checkpoints ./checkpoints/hilbert_svd_direct_no_gate/ \
+  --des direct_phase_no_horizon \
+  --use_gpu "${USE_GPU:-true}" \
+  --gpu "${GPU:-0}" \
+  --log_dir "${LOG_DIR:-./logs}" \
+  --itr 1 \
+  "$@"
